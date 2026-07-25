@@ -197,7 +197,7 @@ if artifacts_loaded:
 
         # shap explainability
         st.divider()
-        st.subheader("🔍 Local Explainability (SHAP Feature Contributions)")
+        st.subheader("Local Explainability (SHAP Feature Contributions)")
         explainer = shap.TreeExplainer(model)
         shap_vals = explainer.shap_values(input_trans)
 
