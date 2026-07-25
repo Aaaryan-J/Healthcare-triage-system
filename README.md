@@ -14,3 +14,9 @@ Tested Random Forest, Logistic Regression, XGBoost, and LightGBM models on ident
 ### SHAP Model Interpretability
 - Used TreeSHAP to convert the LightGBM model from a black box into an explainable system.
 - Global analysis showed Glasgow Coma Scale, NEWS2 score, pain score, and mental status were the strongest drivers of acuity.
+
+### Data Cleaning and Preprocessing
+- Removed duplicate records and uninformative system ID columns.
+- Handled missing data using median imputation for numerical vitals and placeholder text for notes.
+- Bounded extreme physiological values to eliminate sensor noise and typos.
+- Used ColumnTransformer to combine numerical scaling, categorical one hot encoding, and TFIDF text vectorization into a single automated pipeline.
