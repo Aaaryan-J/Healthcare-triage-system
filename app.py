@@ -1,10 +1,17 @@
+import sklearn.compose._column_transformer
+if not hasattr(sklearn.compose._column_transformer, "_RemainderColsList"):
+
+  class _RemainderColsList(list):
+    pass
+
+  sklearn.compose._column_transformer._RemainderColsList = _RemainderColsList
+    
 import joblib
 import numpy as np
 import pandas as pd
 import shap
 import streamlit as st
 
-# page configuration
 st.set_page_config(
     page_title="Multimodal Clinical Triage System",
     page_icon="🏥",
@@ -12,7 +19,6 @@ st.set_page_config(
 )
 
 
-# load trained artifacts
 @st.cache_resource
 def load_artifacts():
     prep = joblib.load("preprocessor.joblib")
